@@ -4,7 +4,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/yellow_soft"
-    tools:context=".KelasFragment">
+    tools:context=".ui.materi.KelasFragment">
 
     <TextView
         android:layout_width="match_parent"

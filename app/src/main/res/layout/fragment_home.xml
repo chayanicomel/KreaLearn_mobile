@@ -5,7 +5,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/cream_bg"
-    tools:context=".HomeFragment">
+    tools:context=".ui.home.HomeFragment">
 
     <FrameLayout
         android:layout_width="match_parent"

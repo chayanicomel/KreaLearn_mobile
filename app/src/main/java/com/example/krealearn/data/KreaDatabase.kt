@@ -4,16 +4,19 @@ import android.content.Context
 import androidx.room.Database
 import androidx.room.Room
 import androidx.room.RoomDatabase
+import com.example.krealearn.data.dao.FavoritDao
 import com.example.krealearn.data.dao.KelasKreatorDao
+import com.example.krealearn.data.entity.FavoritEntity
 import com.example.krealearn.data.entity.KelasKreatorEntity
 
 @Database(
-    entities = [KelasKreatorEntity::class],
-    version = 1,
+    entities = [KelasKreatorEntity::class, FavoritEntity::class],
+    version = 2,
     exportSchema = false
 )
 abstract class KreaDatabase : RoomDatabase() {
     abstract fun kelasDao(): KelasKreatorDao
+    abstract fun favoritDao(): FavoritDao
 
     companion object {
         @Volatile

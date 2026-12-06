@@ -14,7 +14,7 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.KreaLearn">
         <activity
-            android:name=".SplashScreenActivity"
+            android:name=".ui.splash.SplashScreenActivity"
             android:exported="true"
             android:windowSoftInputMode="adjustResize">
             <intent-filter>
@@ -24,7 +24,7 @@
             </intent-filter>
         </activity>
         <activity
-            android:name=".LoginActivity"
+            android:name=".ui.auth.LoginActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity
@@ -32,39 +32,47 @@
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity
-            android:name=".ToolbarActivity"
+            android:name=".ui.tentang.ToolbarActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity
-            android:name=".WebActivity"
+            android:name=".ui.tentang.WebActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity
-            android:name=".MateriActivity"
+            android:name=".ui.materi.MateriActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity
-            android:name=".BaseActivity"
+            android:name=".ui.main.BaseActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity
-            android:name=".KelasDetailActivity"
+            android:name=".ui.kelassaya.KelasDetailActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity
-            android:name=".TutorialKelasActivity"
+            android:name=".ui.tutorial.TutorialKelasActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity
-            android:name=".KatalogKelasActivity"
+            android:name=".ui.katalog.KatalogKelasActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity
-            android:name=".FormKelasActivity"
+            android:name=".ui.kreator.FormKelasActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity
-            android:name=".KelasKreatorActivity"
+            android:name=".ui.kreator.KelasKreatorActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".ui.detail.DetailKelasActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".ui.favorit.FavoritActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
     </application>

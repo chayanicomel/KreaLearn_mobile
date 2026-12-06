@@ -7,6 +7,9 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import com.example.krealearn.databinding.ActivityMainBinding
+import com.example.krealearn.ui.auth.LoginActivity
+import com.example.krealearn.ui.materi.MateriActivity
+import com.example.krealearn.ui.tentang.ToolbarActivity
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.snackbar.Snackbar
 

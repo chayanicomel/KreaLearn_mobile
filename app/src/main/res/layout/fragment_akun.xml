@@ -6,7 +6,7 @@
     android:layout_height="match_parent"
     android:background="@color/cream_bg"
     android:orientation="vertical"
-    tools:context=".AkunFragment">
+    tools:context=".ui.profil.AkunFragment">
 
     <androidx.appcompat.widget.Toolbar
         android:id="@+id/toolbar"
@@ -86,6 +86,16 @@
                         android:backgroundTint="@color/yellow_soft"
                         android:fontFamily="@font/poppins_semibold"
                         android:text="Dashboard Kreator"
+                        android:textColor="@color/green_deep"
+                        app:cornerRadius="26dp" />
+                    <Button
+                        android:id="@+id/btnKelasFavorit"
+                        android:layout_width="match_parent"
+                        android:layout_height="52dp"
+                        android:layout_marginTop="12dp"
+                        android:backgroundTint="@color/mint_soft"
+                        android:fontFamily="@font/poppins_semibold"
+                        android:text="Kelas Favorit"
                         android:textColor="@color/green_deep"
                         app:cornerRadius="26dp" />
                 </LinearLayout>

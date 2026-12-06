@@ -6,7 +6,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/cream_bg"
-    tools:context=".KelasKreatorActivity">
+    tools:context=".ui.kreator.KelasKreatorActivity">
 
     <androidx.appcompat.widget.Toolbar
         android:id="@+id/toolbar"

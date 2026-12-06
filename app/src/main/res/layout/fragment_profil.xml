@@ -4,7 +4,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/lavender_soft"
-    tools:context=".ProfilFragment">
+    tools:context=".ui.materi.ProfilFragment">
 
     <TextView
         android:layout_width="match_parent"
