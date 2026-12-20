@@ -7,39 +7,49 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.lifecycleScope
-import com.example.krealearn.ui.main.BaseActivity
+import com.example.krealearn.databinding.ActivitySplashScreenBinding
 import com.example.krealearn.ui.auth.LoginActivity
-import com.example.krealearn.R
+import com.example.krealearn.ui.main.BaseActivity
+import com.example.krealearn.ui.onboarding.OnboardingActivity
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
 class SplashScreenActivity : AppCompatActivity() {
+
+    private lateinit var binding: ActivitySplashScreenBinding
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
-        setContentView(R.layout.activity_splash_screen)
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
+        binding = ActivitySplashScreenBinding.inflate(layoutInflater)
+        setContentView(binding.root)
+        ViewCompat.setOnApplyWindowInsetsListener(binding.main) { v, insets ->
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
             insets
         }
 
-// Kode ini harus selalu dipanggil saat butuh akses "user_pref"
         val sharedPref = getSharedPreferences("user_pref", MODE_PRIVATE)
-// Kondisi jika isLogin bernilai true
         val isLogin = sharedPref.getBoolean("isLogin", false)
-        if (isLogin) {
-
-            startActivity(Intent(this, BaseActivity::class.java))
-            finish()
-            return
-        }
-
+        val onboardingSelesai = sharedPref.getBoolean("onboarding_selesai", false)
 
         lifecycleScope.launch {
-            delay(2000) // simulasi pengambilan data selama 2 detik
-            val intent = Intent(this@SplashScreenActivity, LoginActivity::class.java)
-            startActivity(intent)
+            // Bilah progres naik 0% -> 100% selama 2 detik
+            for (i in 1..20) {
+                delay(100)
+                binding.progressSplash.progress = i * 5
+                binding.tvPersen.text = "${i * 5}%"
+            }
+
+            // Tentukan halaman tujuan
+            val tujuan = if (isLogin) {
+                BaseActivity::class.java
+            } else if (!onboardingSelesai) {
+                OnboardingActivity::class.java
+            } else {
+                LoginActivity::class.java
+            }
+            startActivity(Intent(this@SplashScreenActivity, tujuan))
             finish()
         }
     }

@@ -15,7 +15,7 @@ import com.example.krealearn.data.DataKelas
 import com.example.krealearn.data.KreaDatabase
 import com.example.krealearn.data.model.Kelas
 import com.example.krealearn.databinding.ActivityFavoritBinding
-import com.example.krealearn.ui.common.KelasCardAdapter
+import com.example.krealearn.ui.common.KelasGridAdapter
 import com.example.krealearn.ui.detail.DetailKelasActivity
 import kotlinx.coroutines.launch
 
@@ -23,7 +23,7 @@ class FavoritActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityFavoritBinding
     private lateinit var db: KreaDatabase
-    private lateinit var adapter: KelasCardAdapter
+    private lateinit var adapter: KelasGridAdapter
     private val daftarFavorit = mutableListOf<Kelas>()
     private val favoritIds = mutableSetOf<Int>()
 
@@ -32,7 +32,7 @@ class FavoritActivity : AppCompatActivity() {
         enableEdgeToEdge()
         binding = ActivityFavoritBinding.inflate(layoutInflater)
         setContentView(binding.root)
-        ViewCompat.setOnApplyWindowInsetsListener(binding.root) { v, insets ->
+        ViewCompat.setOnApplyWindowInsetsListener(binding.main) { v, insets ->
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
             insets
@@ -46,7 +46,7 @@ class FavoritActivity : AppCompatActivity() {
         }
 
         db = KreaDatabase.getInstance(this)
-        adapter = KelasCardAdapter(
+        adapter = KelasGridAdapter(
             daftarFavorit,
             favoritIds,
             onItemClick = { kelas ->
@@ -65,6 +65,7 @@ class FavoritActivity : AppCompatActivity() {
         muatFavorit()
     }
 
+    // Ambil id favorit dari Room, lalu cocokkan dengan DataKelas
     private fun muatFavorit() {
         lifecycleScope.launch {
             val ids = db.favoritDao().semuaId()
@@ -74,9 +75,9 @@ class FavoritActivity : AppCompatActivity() {
             daftarFavorit.addAll(DataKelas.semua.filter { ids.contains(it.id) })
             adapter.notifyDataSetChanged()
             if (daftarFavorit.isEmpty()) {
-                binding.tvKosong.visibility = View.VISIBLE
+                binding.layoutKosong.visibility = View.VISIBLE
             } else {
-                binding.tvKosong.visibility = View.GONE
+                binding.layoutKosong.visibility = View.GONE
             }
         }
     }

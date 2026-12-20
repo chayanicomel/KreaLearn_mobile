@@ -2,7 +2,20 @@
     <!-- Base application theme. -->
     <style name="Base.Theme.KreaLearn" parent="Theme.Material3.Light.NoActionBar">
         <item name="colorPrimary">@color/green_deep</item>
+        <item name="colorOnPrimary">@android:color/white</item>
+        <item name="colorSecondary">@color/yellow_primary</item>
         <item name="colorSecondaryContainer">@color/mint_soft</item>
+        <item name="colorOnSecondaryContainer">@color/green_deep</item>
+        <item name="android:windowBackground">@color/bg_app</item>
+        <item name="android:statusBarColor">@color/bg_app</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:fontFamily">@font/nunito_regular</item>
+        <item name="fontFamily">@font/nunito_regular</item>
+
+        <!-- Splash bawaan Android 12+: logo di dalam lingkaran kuning -->
+        <item name="android:windowSplashScreenBackground" tools:targetApi="31">@color/bg_app</item>
+
+        <item name="android:windowSplashScreenAnimatedIcon" tools:targetApi="31">@drawable/splash_logo</item>
     </style>
 
     <style name="Theme.KreaLearn" parent="Base.Theme.KreaLearn" />

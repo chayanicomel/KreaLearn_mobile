@@ -4,8 +4,7 @@ import androidx.fragment.app.Fragment
 import androidx.fragment.app.FragmentActivity
 import androidx.viewpager2.adapter.FragmentStateAdapter
 
-class DetailTabsAdapter(activity: FragmentActivity) :
-    FragmentStateAdapter(activity) {
+class DetailTabsAdapter(activity: FragmentActivity) : FragmentStateAdapter(activity) {
     // Jumlah total tab yang ada
     override fun getItemCount(): Int = 3
 

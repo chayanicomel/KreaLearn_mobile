@@ -5,52 +5,83 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/cream_bg"
+    android:background="@color/bg_app"
     android:fillViewport="true"
     tools:context=".ui.auth.LoginActivity">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:gravity="center"
+        android:gravity="center_horizontal"
         android:orientation="vertical"
         android:padding="24dp">
 
         <ImageView
-            android:id="@+id/ivLogo"
-            android:layout_width="88dp"
-            android:layout_height="88dp"
-            android:contentDescription="Logo aplikasi"
-            android:src="@drawable/logo_krealearn" />
+            android:layout_width="64dp"
+            android:layout_height="64dp"
+            android:layout_marginTop="12dp"
+            android:contentDescription="Logo KreaLearn"
+            android:src="@drawable/ic_logo" />
 
         <TextView
             android:id="@+id/tvLoginTitle"
+            style="@style/Teks.JudulBesar"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
-            android:fontFamily="@font/poppins_bold"
             android:text="Halo, ayo mulai belajar!"
-            android:textColor="@color/green_deep"
-            android:textSize="24sp" />
+            android:textColor="@color/navy_accent"
+            android:textSize="26sp" />
 
         <TextView
             android:id="@+id/tvLoginSubtitle"
+            style="@style/Teks.Isi"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
-            android:fontFamily="@font/poppins_regular"
             android:gravity="center"
             android:text="Masuk ke akun KreaLearn dan lanjutkan eksplorasi kreatifmu."
-            android:textColor="@color/text_secondary"
             android:textSize="14sp" />
 
-        <com.google.android.material.card.MaterialCardView
+        <!-- Tab Masuk / Daftar -->
+        <com.google.android.material.button.MaterialButtonToggleGroup
+            android:id="@+id/toggleMode"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="24dp"
-            app:cardBackgroundColor="@android:color/white"
-            app:cardCornerRadius="24dp"
-            app:cardElevation="0dp">
+            android:background="@drawable/bg_pill_mint"
+            android:padding="4dp"
+            app:checkedButton="@id/btnTabMasuk"
+            app:selectionRequired="true"
+            app:singleSelection="true">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnTabMasuk"
+                style="@style/Tombol.Toggle"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Masuk"
+                app:icon="@drawable/ic_masuk"
+                app:iconGravity="textStart" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnTabDaftar"
+                style="@style/Tombol.Toggle"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Daftar"
+                app:icon="@drawable/ic_daftar"
+                app:iconGravity="textStart" />
+        </com.google.android.material.button.MaterialButtonToggleGroup>
+
+        <com.google.android.material.card.MaterialCardView
+            style="@style/Kartu"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            app:cardCornerRadius="28dp">
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -58,65 +89,152 @@
                 android:orientation="vertical"
                 android:padding="20dp">
 
+                <!-- Nama hanya tampil saat mode Daftar -->
+                <LinearLayout
+                    android:id="@+id/layoutNama"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:visibility="gone">
+
+                    <TextView
+                        style="@style/Teks.JudulKartu"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Nama Lengkap"
+                        android:textSize="13sp" />
+
+                    <com.google.android.material.textfield.TextInputLayout
+                        style="@style/Isian"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:layout_marginBottom="14dp"
+                        app:hintEnabled="false"
+                        app:startIconDrawable="@drawable/ic_orang">
+
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/etNama"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:hint="Nama kamu"
+                            android:inputType="textPersonName"
+                            android:textSize="14sp" />
+                    </com.google.android.material.textfield.TextInputLayout>
+                </LinearLayout>
+
                 <TextView
+                    style="@style/Teks.JudulKartu"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:fontFamily="@font/poppins_semibold"
-                    android:text="Username"
-                    android:textColor="@color/text_primary"
+                    android:text="Email"
                     android:textSize="13sp" />
 
-                <EditText
-                    android:id="@+id/etUsername"
+                <com.google.android.material.textfield.TextInputLayout
+                    style="@style/Isian"
                     android:layout_width="match_parent"
-                    android:layout_height="52dp"
-                    android:layout_marginTop="8dp"
-                    android:background="@drawable/bg_input"
-                    android:fontFamily="@font/poppins_regular"
-                    android:hint="Masukkan username"
-                    android:inputType="text"
-                    android:paddingStart="16dp"
-                    android:paddingEnd="16dp"
-                    android:textColor="@color/text_primary"
-                    android:textColorHint="@color/text_secondary"
-                    android:textSize="14sp" />
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    app:hintEnabled="false"
+                    app:startIconDrawable="@drawable/ic_email">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/etEmail"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:hint="nama@email.com"
+                        android:inputType="textEmailAddress"
+                        android:textSize="14sp" />
+                </com.google.android.material.textfield.TextInputLayout>
 
                 <TextView
+                    style="@style/Teks.JudulKartu"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="16dp"
-                    android:fontFamily="@font/poppins_semibold"
+                    android:layout_marginTop="14dp"
                     android:text="Kata Sandi"
-                    android:textColor="@color/text_primary"
                     android:textSize="13sp" />
 
-                <EditText
-                    android:id="@+id/etPassword"
+                <com.google.android.material.textfield.TextInputLayout
+                    style="@style/Isian"
                     android:layout_width="match_parent"
-                    android:layout_height="52dp"
-                    android:layout_marginTop="8dp"
-                    android:background="@drawable/bg_input"
-                    android:fontFamily="@font/poppins_regular"
-                    android:hint="Masukkan kata sandi"
-                    android:inputType="textPassword"
-                    android:paddingStart="16dp"
-                    android:paddingEnd="16dp"
-                    android:textColor="@color/text_primary"
-                    android:textColorHint="@color/text_secondary"
-                    android:textSize="14sp" />
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    app:endIconMode="password_toggle"
+                    app:hintEnabled="false"
+                    app:startIconDrawable="@drawable/ic_kunci">
 
-                <Button
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/etPassword"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:hint="Masukkan kata sandi"
+                        android:inputType="textPassword"
+                        android:textSize="14sp" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <TextView
+                    android:id="@+id/tvLupaSandi"
+                    style="@style/Teks.Link"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="end"
+                    android:layout_marginTop="10dp"
+                    android:padding="4dp"
+                    android:text="Lupa Kata Sandi?" />
+
+                <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnLogin"
+                    style="@style/Tombol.Utama"
                     android:layout_width="match_parent"
-                    android:layout_height="56dp"
-                    android:layout_marginTop="24dp"
-                    android:backgroundTint="@color/green_deep"
-                    android:fontFamily="@font/poppins_semibold"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="14dp"
                     android:text="Masuk"
-                    android:textColor="@android:color/white"
-                    app:cornerRadius="28dp" />
+                    app:icon="@drawable/ic_arrow_kanan"
+                    app:iconGravity="textEnd"
+                    app:iconTint="@android:color/white" />
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
+        <TextView
+            style="@style/Teks.Isi"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="atau" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnGoogle"
+            style="@style/Widget.Material3.Button.OutlinedButton"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:layout_marginTop="12dp"
+            android:backgroundTint="@android:color/white"
+            android:fontFamily="@font/nunito_bold"
+            android:text="Lanjutkan dengan Google"
+            android:textColor="@color/text_primary"
+            android:textSize="14sp"
+            app:cornerRadius="28dp"
+            app:strokeColor="@color/garis" />
+
+        <TextView
+            android:id="@+id/tvGantiMode"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:fontFamily="@font/nunito_semibold"
+            android:padding="6dp"
+            android:text="Belum punya akun? Daftar"
+            android:textColor="@color/green_deep"
+            android:textSize="14sp" />
+
+        <TextView
+            style="@style/Teks.Isi"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:gravity="center"
+            android:text="Dengan masuk, kamu menyetujui Ketentuan Layanan &amp; Kebijakan Privasi KreaLearn."
+            android:textSize="12sp" />
     </LinearLayout>
 </ScrollView>

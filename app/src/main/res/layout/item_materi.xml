@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Satu baris "Yang Akan Dipelajari" -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="10dp"
+    android:orientation="horizontal">
+
+    <ImageView
+        android:layout_width="22dp"
+        android:layout_height="22dp"
+        android:layout_marginTop="1dp"
+        android:background="@drawable/bg_lingkaran_mint"
+        android:contentDescription="Cek"
+        android:padding="4dp"
+        android:src="@drawable/ic_cek"
+        app:tint="@color/green_deep" />
+
+    <TextView
+        android:id="@+id/tvIsiMateri"
+        style="@style/Teks.Isi"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="12dp"
+        android:layout_weight="1"
+        android:lineSpacingExtra="4dp"
+        android:text="Materi"
+        android:textColor="@color/text_primary"
+        android:textSize="14sp" />
+</LinearLayout>

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".ui.kelassaya.TabSedangBelajarFragment">
+
+    <ListView
+        android:id="@+id/listKelas"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:clipToPadding="false"
+        android:divider="@android:color/transparent"
+        android:dividerHeight="14dp"
+        android:nestedScrollingEnabled="true"
+        android:paddingStart="20dp"
+        android:paddingTop="14dp"
+        android:paddingEnd="20dp"
+        android:paddingBottom="20dp"
+        android:scrollbars="none" />
+
+    <TextView
+        android:id="@+id/tvKosong"
+        style="@style/Teks.Isi"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:gravity="center"
+        android:padding="24dp"
+        android:text="Belum ada kelas yang sedang dipelajari.\nYuk pilih kelas di Beranda!"
+        android:visibility="gone" />
+</FrameLayout>

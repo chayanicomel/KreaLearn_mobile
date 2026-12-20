@@ -5,17 +5,15 @@ import androidx.room.Database
 import androidx.room.Room
 import androidx.room.RoomDatabase
 import com.example.krealearn.data.dao.FavoritDao
-import com.example.krealearn.data.dao.KelasKreatorDao
 import com.example.krealearn.data.entity.FavoritEntity
-import com.example.krealearn.data.entity.KelasKreatorEntity
 
+// Room dipakai untuk menyimpan Kelas Favorit di HP (offline)
 @Database(
-    entities = [KelasKreatorEntity::class, FavoritEntity::class],
-    version = 2,
+    entities = [FavoritEntity::class],
+    version = 4,
     exportSchema = false
 )
 abstract class KreaDatabase : RoomDatabase() {
-    abstract fun kelasDao(): KelasKreatorDao
     abstract fun favoritDao(): FavoritDao
 
     companion object {
@@ -28,7 +26,10 @@ abstract class KreaDatabase : RoomDatabase() {
                     context.applicationContext,
                     KreaDatabase::class.java,
                     "krealearn_database"
-                ).build().also { INSTANCE = it }
+                )
+                    // struktur berubah -> database lama dihapus lalu dibuat ulang
+                    .fallbackToDestructiveMigration(true)
+                    .build().also { INSTANCE = it }
             }
     }
 }

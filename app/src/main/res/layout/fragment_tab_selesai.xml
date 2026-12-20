@@ -1,29 +1,32 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/yellow_soft"
-    android:orientation="vertical"
-    android:padding="24dp"
-    tools:context=".ui.katalog.TabSelesaiFragment">
+    tools:context=".ui.kelassaya.TabSelesaiFragment">
+
+    <ListView
+        android:id="@+id/listKelas"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:clipToPadding="false"
+        android:divider="@android:color/transparent"
+        android:dividerHeight="14dp"
+        android:nestedScrollingEnabled="true"
+        android:paddingStart="20dp"
+        android:paddingTop="14dp"
+        android:paddingEnd="20dp"
+        android:paddingBottom="20dp"
+        android:scrollbars="none" />
 
     <TextView
+        android:id="@+id/tvKosong"
+        style="@style/Teks.Isi"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:fontFamily="@font/poppins_bold"
-        android:text="Kelas Selesai"
-        android:textColor="@color/green_deep"
-        android:textSize="22sp" />
-
-    <TextView
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="12dp"
-        android:fontFamily="@font/poppins_regular"
-        android:lineSpacingExtra="8dp"
-        android:text="Dasar Desain Poster untuk Pemula (100%)\nBaking Roti Sourdough (100%)"
-        android:textColor="@color/text_primary"
-        android:textSize="15sp" />
-
-</LinearLayout>
+        android:layout_gravity="center"
+        android:gravity="center"
+        android:padding="24dp"
+        android:text="Belum ada kelas yang selesai.\nSemangat menuntaskan modulmu!"
+        android:visibility="gone" />
+</FrameLayout>

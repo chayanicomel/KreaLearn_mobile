@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Latar pilihan jawaban kuis: hijau saat dipilih, putih saat tidak -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:drawable="@drawable/bg_pilihan_dipilih" android:state_checked="true" />
+    <item android:drawable="@drawable/bg_pilihan_normal" />
+</selector>

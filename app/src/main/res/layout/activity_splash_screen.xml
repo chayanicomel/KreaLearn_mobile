@@ -1,130 +1,135 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/cream_bg"
+    android:background="@color/bg_app"
     tools:context=".ui.splash.SplashScreenActivity">
-
-    <ImageView
-        android:id="@+id/ivBackground"
-        android:layout_width="0dp"
-        android:layout_height="0dp"
-        android:alpha="0.15"
-        android:contentDescription="Background splash"
-        android:scaleType="centerCrop"
-        android:src="@drawable/bg_splash"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
 
     <TextView
         android:id="@+id/tvBadge"
+        style="@style/Badge.Biru"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="48dp"
-        android:background="@drawable/bg_chip"
-        android:fontFamily="@font/poppins_semibold"
-        android:paddingStart="16dp"
-        android:paddingTop="6dp"
-        android:paddingEnd="16dp"
-        android:paddingBottom="6dp"
+        android:layout_marginTop="24dp"
+        android:drawableStart="@drawable/ic_terverifikasi"
+        android:drawablePadding="6dp"
+        android:drawableTint="@color/green_deep"
+        android:gravity="center_vertical"
         android:text="Karya Kreator Indonesia"
-        android:textColor="@color/green_deep"
-        android:textSize="12sp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
     <LinearLayout
-        android:id="@+id/llCenter"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginStart="24dp"
-        android:layout_marginEnd="24dp"
+        android:layout_marginStart="32dp"
+        android:layout_marginEnd="32dp"
         android:gravity="center_horizontal"
         android:orientation="vertical"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.4">
+        app:layout_constraintVertical_bias="0.42">
 
-        <com.google.android.material.card.MaterialCardView
-            android:layout_width="140dp"
-            android:layout_height="140dp"
-            app:cardBackgroundColor="@color/yellow_soft"
-            app:cardCornerRadius="32dp"
-            app:cardElevation="0dp">
+        <!-- Logo di dalam bingkai krem -->
+        <FrameLayout
+            android:layout_width="170dp"
+            android:layout_height="170dp">
+
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="150dp"
+                android:layout_height="150dp"
+                android:layout_gravity="center"
+                app:cardBackgroundColor="@color/yellow_soft"
+                app:cardCornerRadius="36dp"
+                app:cardElevation="0dp">
+
+                <com.google.android.material.card.MaterialCardView
+                    android:layout_width="116dp"
+                    android:layout_height="116dp"
+                    android:layout_gravity="center"
+                    app:cardBackgroundColor="@android:color/white"
+                    app:cardCornerRadius="24dp"
+                    app:cardElevation="0dp">
+
+                    <ImageView
+                        android:layout_width="80dp"
+                        android:layout_height="80dp"
+                        android:layout_gravity="center"
+                        android:contentDescription="Logo KreaLearn"
+                        android:src="@drawable/ic_logo" />
+                </com.google.android.material.card.MaterialCardView>
+            </com.google.android.material.card.MaterialCardView>
 
             <ImageView
-                android:id="@+id/ivLogo"
-                android:layout_width="96dp"
-                android:layout_height="96dp"
-                android:layout_gravity="center"
-                android:contentDescription="Logo aplikasi"
-                android:src="@drawable/logo_krealearn" />
-        </com.google.android.material.card.MaterialCardView>
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:layout_gravity="top|end"
+                android:background="@drawable/bg_lingkaran_mint"
+                android:contentDescription="Hiasan"
+                android:padding="9dp"
+                android:src="@drawable/ic_sparkle"
+                app:tint="@color/green_deep" />
+
+            <ImageView
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:layout_gravity="bottom|start"
+                android:background="@drawable/bg_lingkaran_ungu"
+                android:contentDescription="Hiasan"
+                android:padding="7dp"
+                android:src="@drawable/ic_palet"
+                app:tint="@color/purple_tertiary" />
+        </FrameLayout>
 
         <TextView
-            android:id="@+id/tvAppName"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="24dp"
-            android:fontFamily="@font/poppins_bold"
+            android:layout_marginTop="20dp"
+            android:fontFamily="@font/comfortaa_bold"
             android:text="KreaLearn"
             android:textColor="@color/green_deep"
-            android:textSize="32sp" />
+            android:textSize="34sp" />
 
         <TextView
-            android:id="@+id/tvTagline"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="4dp"
-            android:fontFamily="@font/poppins_semibold"
-            android:letterSpacing="0.15"
+            android:layout_marginTop="6dp"
+            android:fontFamily="@font/nunito_bold"
+            android:letterSpacing="0.25"
             android:text="KREASI TANPA BATAS"
-            android:textColor="@color/purple_tertiary"
-            android:textSize="12sp" />
+            android:textColor="@color/navy_accent"
+            android:textSize="13sp" />
 
         <TextView
-            android:id="@+id/tvSubtitle"
+            style="@style/Teks.Isi"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
-            android:fontFamily="@font/poppins_regular"
             android:gravity="center"
             android:text="Belajar Keterampilan Kreatif Bersama Kreator Lokal"
-            android:textColor="@color/text_secondary"
-            android:textSize="14sp" />
+            android:textSize="15sp" />
 
         <TextView
-            android:id="@+id/tvKategori"
+            style="@style/Badge.Biru"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
-            android:background="@drawable/bg_chip"
-            android:fontFamily="@font/poppins_regular"
-            android:paddingStart="16dp"
-            android:paddingTop="6dp"
-            android:paddingEnd="16dp"
-            android:paddingBottom="6dp"
             android:text="Kriya • Desain • Musik • Seni"
-            android:textColor="@color/text_primary"
             android:textSize="12sp" />
     </LinearLayout>
 
     <LinearLayout
-        android:id="@+id/llBottom"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginStart="24dp"
-        android:layout_marginEnd="24dp"
-        android:layout_marginBottom="32dp"
+        android:layout_marginStart="48dp"
+        android:layout_marginEnd="48dp"
+        android:layout_marginBottom="40dp"
         android:orientation="vertical"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
@@ -133,45 +138,49 @@
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:gravity="center_vertical"
             android:orientation="horizontal">
 
             <TextView
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:fontFamily="@font/poppins_semibold"
+                android:drawableStart="@drawable/ic_cek_lingkaran"
+                android:drawablePadding="6dp"
+                android:drawableTint="@color/green_deep"
+                android:fontFamily="@font/nunito_bold"
+                android:gravity="center_vertical"
                 android:text="Siap untuk berkarya!"
-                android:textColor="@color/green_deep"
-                android:textSize="12sp" />
+                android:textColor="@color/text_primary"
+                android:textSize="13sp" />
 
             <TextView
+                android:id="@+id/tvPersen"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:fontFamily="@font/poppins_semibold"
-                android:text="100%"
-                android:textColor="@color/green_deep"
-                android:textSize="12sp" />
+                android:fontFamily="@font/nunito_bold"
+                android:text="0%"
+                android:textColor="@color/text_primary"
+                android:textSize="13sp" />
         </LinearLayout>
 
         <ProgressBar
             android:id="@+id/progressSplash"
             style="?android:attr/progressBarStyleHorizontal"
             android:layout_width="match_parent"
-            android:layout_height="8dp"
-            android:layout_marginTop="8dp"
+            android:layout_height="10dp"
+            android:layout_marginTop="10dp"
             android:max="100"
-            android:progress="100"
-            android:progressTint="@color/yellow_primary" />
+            android:progress="0"
+            android:progressDrawable="@drawable/progress_kuning" />
 
         <TextView
-            android:id="@+id/tvVersion"
+            style="@style/Teks.Isi"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            android:fontFamily="@font/poppins_regular"
+            android:layout_marginTop="16dp"
             android:gravity="center"
             android:text="v1.0.0 • KreaLearn Academy"
-            android:textColor="@color/text_secondary"
             android:textSize="12sp" />
     </LinearLayout>
 

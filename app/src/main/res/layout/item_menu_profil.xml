@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Satu baris menu Pengaturan Akun (dipakai SimpleAdapter) -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="62dp"
+    android:background="@drawable/bg_menu_putih"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:paddingStart="14dp"
+    android:paddingEnd="16dp">
+
+    <FrameLayout
+        android:layout_width="36dp"
+        android:layout_height="36dp">
+
+        <!-- Lingkaran warna (diisi dari key "latar") -->
+        <ImageView
+            android:id="@+id/imgLatarMenu"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:contentDescription="Latar ikon" />
+
+        <ImageView
+            android:id="@+id/imgIkonMenu"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:contentDescription="Ikon menu"
+            android:padding="8dp"
+            app:tint="@color/text_primary" />
+    </FrameLayout>
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="14dp"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/tvJudulMenu"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/nunito_extrabold"
+            android:text="Menu"
+            android:textColor="@color/text_primary"
+            android:textSize="14sp" />
+
+        <TextView
+            android:id="@+id/tvDeskripsiMenu"
+            style="@style/Teks.Isi"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Deskripsi"
+            android:textSize="12sp" />
+    </LinearLayout>
+
+    <ImageView
+        android:layout_width="22dp"
+        android:layout_height="22dp"
+        android:contentDescription="Buka"
+        android:src="@drawable/ic_chevron_kanan"
+        app:tint="@color/text_primary" />
+</LinearLayout>

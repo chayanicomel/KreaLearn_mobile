@@ -1,331 +1,157 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/cream_bg"
+    android:background="@color/bg_app"
     tools:context=".ui.home.HomeFragment">
 
-    <FrameLayout
+    <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="wrap_content">
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
 
-        <View
-            android:id="@+id/background_header"
+        <!-- Header: judul di tengah, notifikasi, avatar (sesuai design) -->
+        <FrameLayout
             android:layout_width="match_parent"
-            android:layout_height="300dp"
-            android:background="@drawable/bg_header_wave" />
+            android:layout_height="68dp"
+            android:background="@color/white"
+            android:elevation="3dp"
+            android:paddingStart="20dp"
+            android:paddingEnd="20dp">
+
+            <!-- Logo + nama aplikasi di kiri header -->
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="start|center_vertical"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <ImageView
+                    android:layout_width="36dp"
+                    android:layout_height="36dp"
+                    android:contentDescription="Logo KreaLearn"
+                    android:src="@drawable/ic_logo" />
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="10dp"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/comfortaa_bold"
+                        android:text="KreaLearn"
+                        android:textColor="@color/green_deep"
+                        android:textSize="20sp" />
+
+                    <TextView
+                        style="@style/Teks.Isi"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Beranda"
+                        android:textSize="12sp" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_vertical|end"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <ImageView
+                    android:id="@+id/btnNotifikasi"
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:contentDescription="Notifikasi"
+                    android:padding="8dp"
+                    android:src="@drawable/ic_notifikasi"
+                    app:tint="@color/text_primary" />
+
+                <TextView
+                    android:id="@+id/tvAvatar"
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:layout_marginStart="12dp"
+                    android:background="@drawable/bg_lingkaran_kuning"
+                    android:fontFamily="@font/comfortaa_bold"
+                    android:gravity="center"
+                    android:text="K"
+                    android:textColor="@color/green_deep"
+                    android:textSize="17sp" />
+            </LinearLayout>
+        </FrameLayout>
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:padding="20dp">
+            android:paddingStart="20dp"
+            android:paddingEnd="20dp"
+            android:paddingBottom="24dp">
 
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:gravity="center_vertical"
-                android:orientation="horizontal">
-
-                <ImageView
-                    android:id="@+id/ivLogoMain"
-                    android:layout_width="40dp"
-                    android:layout_height="40dp"
-                    android:contentDescription="Logo aplikasi"
-                    android:src="@drawable/logo_krealearn" />
-
-                <LinearLayout
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="12dp"
-                    android:orientation="vertical">
-
-                    <TextView
-                        android:id="@+id/tvAppName"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:fontFamily="@font/poppins_bold"
-                        android:text="KreaLearn"
-                        android:textColor="@android:color/white"
-                        android:textSize="18sp" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:fontFamily="@font/poppins_regular"
-                        android:text="Beranda"
-                        android:textColor="@color/yellow_soft"
-                        android:textSize="12sp" />
-                </LinearLayout>
-            </LinearLayout>
-
-            <TextView
-                android:id="@+id/tvGreeting"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:fontFamily="@font/poppins_bold"
-                android:text="Halo, Pengguna"
-                android:textColor="@android:color/white"
-                android:textSize="22sp" />
-
+            <!-- Kolom cari: diklik untuk membuka halaman Cari Kelas -->
             <com.google.android.material.card.MaterialCardView
+                android:id="@+id/cardCari"
+                style="@style/Kartu"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
-                app:cardBackgroundColor="@color/yellow_soft"
-                app:cardCornerRadius="24dp"
-                app:cardElevation="0dp">
+                android:layout_height="56dp"
+                android:layout_marginTop="18dp"
+                android:clickable="true"
+                android:focusable="true"
+                app:cardCornerRadius="28dp">
 
                 <LinearLayout
                     android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="vertical"
-                    android:padding="16dp">
+                    android:layout_height="match_parent"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingStart="18dp"
+                    android:paddingEnd="8dp">
 
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:orientation="horizontal">
-
-                        <TextView
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:fontFamily="@font/poppins_semibold"
-                            android:text="Lanjutkan belajarmu"
-                            android:textColor="@color/text_primary"
-                            android:textSize="12sp" />
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:fontFamily="@font/poppins_semibold"
-                            android:text="60% Selesai"
-                            android:textColor="@color/text_primary"
-                            android:textSize="12sp" />
-                    </LinearLayout>
+                    <ImageView
+                        android:layout_width="22dp"
+                        android:layout_height="22dp"
+                        android:contentDescription="Cari"
+                        android:src="@drawable/ic_cari"
+                        app:tint="@color/text_secondary" />
 
                     <TextView
-                        android:layout_width="wrap_content"
+                        style="@style/Teks.Isi"
+                        android:layout_width="0dp"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="12dp"
-                        android:fontFamily="@font/poppins_bold"
-                        android:text="Dasar Lettering iPad &amp; Procreate"
-                        android:textColor="@color/text_primary"
-                        android:textSize="18sp" />
+                        android:layout_marginStart="10dp"
+                        android:layout_weight="1"
+                        android:text="Cari kelas kriya, ilustrasi, memasak..." />
 
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="4dp"
-                        android:fontFamily="@font/poppins_regular"
-                        android:text="Modul 3 dari 5 Selesai • 60%"
-                        android:textColor="@color/text_secondary"
-                        android:textSize="12sp" />
-
-                    <ProgressBar
-                        android:id="@+id/progressKelas"
-                        style="?android:attr/progressBarStyleHorizontal"
-                        android:layout_width="match_parent"
-                        android:layout_height="8dp"
-                        android:layout_marginTop="8dp"
-                        android:max="100"
-                        android:progress="60"
-                        android:progressTint="@color/yellow_primary" />
-
-                    <Button
-                        android:id="@+id/btnLanjut"
-                        android:layout_width="match_parent"
-                        android:layout_height="52dp"
-                        android:layout_marginTop="16dp"
-                        android:backgroundTint="@color/green_deep"
-                        android:fontFamily="@font/poppins_semibold"
-                        android:text="Lanjut Belajar"
-                        android:textColor="@android:color/white"
-                        app:cornerRadius="26dp" />
+                    <ImageView
+                        android:layout_width="40dp"
+                        android:layout_height="40dp"
+                        android:background="@drawable/bg_lingkaran_mint"
+                        android:contentDescription="Filter"
+                        android:padding="9dp"
+                        android:src="@drawable/ic_filter"
+                        app:tint="@color/green_deep" />
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
-            <!-- TAHAP 2: ChipGroup disisipkan di sini -->
-            <com.google.android.material.chip.ChipGroup
-                android:id="@+id/chipGroupFilter"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="20dp"
-                app:singleSelection="true">
-
-                <com.google.android.material.chip.Chip
-                    android:id="@+id/chipSemua"
-                    style="@style/Widget.Material3.Chip.Filter"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:checked="true"
-                    android:text="Semua" />
-
-                <com.google.android.material.chip.Chip
-                    android:id="@+id/chipDesain"
-                    style="@style/Widget.Material3.Chip.Filter"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Desain Grafis" />
-
-                <com.google.android.material.chip.Chip
-                    android:id="@+id/chipVideo"
-                    style="@style/Widget.Material3.Chip.Filter"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Videografi" />
-
-                <com.google.android.material.chip.Chip
-                    android:id="@+id/chipKriya"
-                    style="@style/Widget.Material3.Chip.Filter"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Kriya" />
-            </com.google.android.material.chip.ChipGroup>
-
-
-            <!-- TAHAP 3: GridLayout disisipkan di sini -->
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
-                android:fontFamily="@font/poppins_bold"
-                android:text="Kategori Populer"
-                android:textColor="@color/text_primary"
-                android:textSize="18sp" />
-
-            <androidx.gridlayout.widget.GridLayout
-                android:id="@+id/gridMenu"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                app:columnCount="3"
-                app:useDefaultMargins="true">
-
-                <com.google.android.material.button.MaterialButton
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:backgroundTint="@color/mint_soft"
-                    android:fontFamily="@font/poppins_semibold"
-                    android:maxLines="1"
-                    android:paddingStart="4dp"
-                    android:paddingEnd="4dp"
-                    android:text="Desain"
-                    android:textColor="@color/green_deep"
-                    android:textSize="12sp"
-                    app:layout_columnWeight="1"
-                    app:layout_gravity="fill_horizontal" />
-
-                <com.google.android.material.button.MaterialButton
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:backgroundTint="@color/mint_soft"
-                    android:fontFamily="@font/poppins_semibold"
-                    android:maxLines="1"
-                    android:paddingStart="4dp"
-                    android:paddingEnd="4dp"
-                    android:text="Videografi"
-                    android:textColor="@color/green_deep"
-                    android:textSize="12sp"
-                    app:layout_columnWeight="1"
-                    app:layout_gravity="fill_horizontal" />
-
-                <com.google.android.material.button.MaterialButton
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:backgroundTint="@color/mint_soft"
-                    android:fontFamily="@font/poppins_semibold"
-                    android:maxLines="1"
-                    android:paddingStart="4dp"
-                    android:paddingEnd="4dp"
-                    android:text="Kriya"
-                    android:textColor="@color/green_deep"
-                    android:textSize="12sp"
-                    app:layout_columnWeight="1"
-                    app:layout_gravity="fill_horizontal" />
-
-                <com.google.android.material.button.MaterialButton
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:backgroundTint="@color/lavender_soft"
-                    android:fontFamily="@font/poppins_semibold"
-                    android:maxLines="1"
-                    android:paddingStart="4dp"
-                    android:paddingEnd="4dp"
-                    android:text="Baking"
-                    android:textColor="@color/navy_accent"
-                    android:textSize="12sp"
-                    app:layout_columnWeight="1"
-                    app:layout_gravity="fill_horizontal" />
-
-                <com.google.android.material.button.MaterialButton
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:backgroundTint="@color/lavender_soft"
-                    android:fontFamily="@font/poppins_semibold"
-                    android:maxLines="1"
-                    android:paddingStart="4dp"
-                    android:paddingEnd="4dp"
-                    android:text="Musik"
-                    android:textColor="@color/navy_accent"
-                    android:textSize="12sp"
-                    app:layout_columnWeight="1"
-                    app:layout_gravity="fill_horizontal" />
-
-                <com.google.android.material.button.MaterialButton
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:backgroundTint="@color/lavender_soft"
-                    android:fontFamily="@font/poppins_semibold"
-                    android:maxLines="1"
-                    android:paddingStart="4dp"
-                    android:paddingEnd="4dp"
-                    android:text="Lettering"
-                    android:textColor="@color/navy_accent"
-                    android:textSize="12sp"
-                    app:layout_columnWeight="1"
-                    app:layout_gravity="fill_horizontal" />
-            </androidx.gridlayout.widget.GridLayout>
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
-                android:gravity="center_vertical"
-                android:orientation="horizontal">
-
-                <TextView
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:fontFamily="@font/poppins_bold"
-                    android:text="Kelas Populer"
-                    android:textColor="@color/text_primary"
-                    android:textSize="18sp" />
-
-                <Button
-                    android:id="@+id/btnLihatSemua"
-                    style="@style/Widget.Material3.Button.TextButton"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:fontFamily="@font/poppins_semibold"
-                    android:text="Lihat Semua"
-                    android:textColor="@color/green_deep"
-                    android:textSize="12sp" />
-            </LinearLayout>
-
+            <!-- Kartu Lanjutkan Belajar -->
             <com.google.android.material.card.MaterialCardView
+                android:id="@+id/cardLanjut"
+                style="@style/Kartu"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:layout_marginBottom="24dp"
-                app:cardBackgroundColor="@android:color/white"
-                app:cardCornerRadius="24dp"
-                app:cardElevation="0dp">
+                android:layout_marginTop="16dp"
+                android:visibility="gone"
+                app:cardBackgroundColor="@color/yellow_soft"
+                app:cardCornerRadius="28dp">
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -334,85 +160,250 @@
                     android:padding="16dp">
 
                     <LinearLayout
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:orientation="horizontal">
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:background="@drawable/bg_chip"
-                            android:fontFamily="@font/poppins_semibold"
-                            android:paddingStart="12dp"
-                            android:paddingTop="4dp"
-                            android:paddingEnd="12dp"
-                            android:paddingBottom="4dp"
-                            android:text="Kriya"
-                            android:textColor="@color/green_deep"
-                            android:textSize="12sp" />
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginStart="8dp"
-                            android:background="@drawable/bg_chip_yellow"
-                            android:fontFamily="@font/poppins_semibold"
-                            android:paddingStart="12dp"
-                            android:paddingTop="4dp"
-                            android:paddingEnd="12dp"
-                            android:paddingBottom="4dp"
-                            android:text="8 Modul"
-                            android:textColor="@color/text_primary"
-                            android:textSize="12sp" />
-                    </LinearLayout>
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="12dp"
-                        android:fontFamily="@font/poppins_bold"
-                        android:text="Merajut Tas Macrame Bohemian"
-                        android:textColor="@color/text_primary"
-                        android:textSize="18sp" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="4dp"
-                        android:fontFamily="@font/poppins_regular"
-                        android:text="Mbak Siti • Kriya Jogja"
-                        android:textColor="@color/text_secondary"
-                        android:textSize="12sp" />
-
-                    <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="12dp"
                         android:gravity="center_vertical"
                         android:orientation="horizontal">
 
                         <TextView
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:fontFamily="@font/poppins_bold"
-                            android:text="Rp 89.000"
-                            android:textColor="@color/green_deep"
-                            android:textSize="18sp" />
-
-                        <Button
-                            android:id="@+id/btnIkuti"
+                            style="@style/Badge.Putih"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:backgroundTint="@color/mint_soft"
-                            android:fontFamily="@font/poppins_semibold"
-                            android:text="Ikuti Kelas +"
-                            android:textColor="@color/green_deep"
-                            app:cornerRadius="24dp" />
+                            android:drawableStart="@drawable/ic_toga"
+                            android:drawablePadding="6dp"
+                            android:drawableTint="@color/text_primary"
+                            android:gravity="center_vertical"
+                            android:text="Lanjutkan belajarmu" />
+
+                        <View
+                            android:layout_width="0dp"
+                            android:layout_height="1dp"
+                            android:layout_weight="1" />
+
+                        <TextView
+                            android:id="@+id/tvLanjutPersen"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/nunito_bold"
+                            android:text="0% Selesai"
+                            android:textColor="@color/text_primary"
+                            android:textSize="13sp" />
                     </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="14dp"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <com.google.android.material.card.MaterialCardView
+                            android:layout_width="84dp"
+                            android:layout_height="84dp"
+                            app:cardCornerRadius="18dp"
+                            app:cardElevation="0dp"
+                            app:strokeWidth="0dp">
+
+                            <ImageView
+                                android:id="@+id/imgLanjut"
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:contentDescription="Sampul kelas"
+                                android:scaleType="centerCrop" />
+                        </com.google.android.material.card.MaterialCardView>
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="14dp"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:id="@+id/tvLanjutJudul"
+                                style="@style/Teks.Judul"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:maxLines="2"
+                                android:text="Judul Kelas"
+                                android:textSize="16sp" />
+
+                            <TextView
+                                android:id="@+id/tvLanjutModul"
+                                style="@style/Teks.Isi"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="4dp"
+                                android:text="Modul 0 dari 0 Selesai"
+                                android:textSize="12sp" />
+
+                            <ProgressBar
+                                android:id="@+id/progressLanjut"
+                                style="?android:attr/progressBarStyleHorizontal"
+                                android:layout_width="match_parent"
+                                android:layout_height="8dp"
+                                android:layout_marginTop="8dp"
+                                android:max="100"
+                                android:progressDrawable="@drawable/progress_kuning" />
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnLanjut"
+                        style="@style/Tombol.Utama"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="14dp"
+                        android:text="Lanjut Belajar"
+                        app:icon="@drawable/ic_play"
+                        app:iconGravity="textStart"
+                        app:iconTint="@android:color/white" />
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
+            <!-- Chip kategori (bisa digeser ke samping) -->
+            <HorizontalScrollView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:scrollbars="none">
+
+                <com.google.android.material.chip.ChipGroup
+                    android:id="@+id/chipGroupFilter"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    app:selectionRequired="false"
+                    app:singleLine="true"
+                    app:singleSelection="true">
+                    <com.google.android.material.chip.Chip
+                        android:id="@+id/chipDesain"
+                        style="@style/Chip.Kategori"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Desain Grafis"
+                        app:chipIcon="@drawable/ic_palet"
+                        app:chipIconTint="@color/chip_ikon_hijau" />
+
+                    <com.google.android.material.chip.Chip
+                        android:id="@+id/chipVideo"
+                        style="@style/Chip.Kategori"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Videografi"
+                        app:chipIcon="@drawable/ic_video"
+                        app:chipIconTint="@color/chip_ikon_ungu" />
+
+                    <com.google.android.material.chip.Chip
+                        android:id="@+id/chipKriya"
+                        style="@style/Chip.Kategori"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Kriya"
+                        app:chipIcon="@drawable/ic_sparkle"
+                        app:chipIconTint="@color/chip_ikon_kuning" />
+
+                    <com.google.android.material.chip.Chip
+                        android:id="@+id/chipKuliner"
+                        style="@style/Chip.Kategori"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Kuliner"
+                        app:chipIcon="@drawable/ic_kuliner"
+                        app:chipIconTint="@color/chip_ikon_navy" />
+
+                    <com.google.android.material.chip.Chip
+                        android:id="@+id/chipMusik"
+                        style="@style/Chip.Kategori"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Musik"
+                        app:chipIcon="@drawable/ic_musik"
+                        app:chipIconTint="@color/chip_ikon_hijau" />
+
+                    <com.google.android.material.chip.Chip
+                        android:id="@+id/chipLettering"
+                        style="@style/Chip.Kategori"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Lettering"
+                        app:chipIcon="@drawable/ic_lettering"
+                        app:chipIconTint="@color/chip_ikon_ungu" />
+                </com.google.android.material.chip.ChipGroup>
+            </HorizontalScrollView>
+
+            <!-- Judul Kelas Populer + Lihat Semua -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    style="@style/Teks.Judul"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Kelas Populer"
+                    android:textSize="20sp" />
+
+                <ImageView
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:layout_marginStart="6dp"
+                    android:contentDescription="Populer"
+                    android:src="@drawable/ic_api"
+                    app:tint="@color/green_deep" />
+
+                <View
+                    android:layout_width="0dp"
+                    android:layout_height="1dp"
+                    android:layout_weight="1" />
+
+                <Button
+                    android:id="@+id/btnLihatSemua"
+                    style="@style/Tombol.Teks"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Lihat Semua" />
+            </LinearLayout>
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rvKelasPopuler"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:nestedScrollingEnabled="false" />
+
+            <!-- Kreator Lokal Pilihan + Lihat Semua -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    style="@style/Teks.Judul"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Kreator Lokal Pilihan"
+                    android:textSize="20sp" />
+
+                <Button
+                    android:id="@+id/btnLihatKreator"
+                    style="@style/Tombol.Teks"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Lihat Semua" />
+            </LinearLayout>
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rvKreator"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:clipToPadding="false" />
         </LinearLayout>
-    </FrameLayout>
-</ScrollView>
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>
