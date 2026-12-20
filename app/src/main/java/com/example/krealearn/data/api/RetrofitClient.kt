@@ -6,8 +6,8 @@ import retrofit2.converter.gson.GsonConverterFactory
 object RetrofitClient {
     // GANTI dengan API URL dan publishable key project Supabase KreaLearn.
     // Jangan gunakan secret key / service_role key pada aplikasi Android.
-    const val BASE_URL = "https://GANTI_PROJECT_REF.supabase.co/rest/v1/"
-    const val API_KEY = "sb_publishable_GANTI_DENGAN_KEY"
+    const val BASE_URL = "https://dywiewkzyuilqcyxlxbx.supabase.co/rest/v1/"
+    const val API_KEY = "sb_publishable_Ov96szhWAXgukq4IQST4hA_WWpsbWZU"
 
     val service: KreaApiService by lazy {
         Retrofit.Builder()

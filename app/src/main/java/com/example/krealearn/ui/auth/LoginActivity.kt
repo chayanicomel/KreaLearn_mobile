@@ -124,11 +124,7 @@ class LoginActivity : AppCompatActivity() {
                     }
                 }
             } catch (e: Exception) {
-                // SEMENTARA: Supabase belum dibuat, tetap masuk tanpa database
-                // (kembalikan ke Toast "Koneksi gagal" setelah Supabase siap)
-                Toast.makeText(this@LoginActivity, "Mode offline (Supabase belum tersambung)", Toast.LENGTH_SHORT).show()
-                val namaSementara = if (nama.isBlank()) email.substringBefore("@") else nama
-                simpanSesi(namaSementara, email)
+                Toast.makeText(this@LoginActivity, "Koneksi gagal: ${e.message}", Toast.LENGTH_LONG).show()
             }
             binding.btnLogin.isEnabled = true
         }

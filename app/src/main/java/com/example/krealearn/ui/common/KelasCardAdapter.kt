@@ -35,7 +35,7 @@ class KelasCardAdapter(
             tvHarga.text = kelas.harga
 
             Glide.with(holder.itemView.context)
-                .load(kelas.gambarUrl)
+                .load(kelas.gambar)
                 .into(imgKelas)
 
             // Ikon hati penuh jika kelas ini sudah difavoritkan
